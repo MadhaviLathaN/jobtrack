@@ -424,3 +424,12 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Private data: real resumes and raw job postings never go in this public repo
+eval/postings/
+*.resume.*
