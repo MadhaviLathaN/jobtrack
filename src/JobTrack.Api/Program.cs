@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using JobTrack.Api.Applications;
 using JobTrack.Api.Auth;
 using JobTrack.Data;
 using Microsoft.EntityFrameworkCore;
@@ -10,9 +11,11 @@ builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));   // "Applied", not 1
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddValidation();   // .NET 10 minimal-API validation of DataAnnotations → 400
 
 builder.Services.AddJobTrackData();
 builder.Services.AddJobTrackAuth(builder.Configuration);
+builder.Services.AddScoped<ApplicationService>();
 
 var app = builder.Build();
 
@@ -44,6 +47,7 @@ api.MapGet("/health", () => Results.Ok(new { status = "ok" }))
    .WithName("Health");
 
 api.MapAuthEndpoints();
+api.MapApplicationEndpoints();
 
 app.Run();
 
