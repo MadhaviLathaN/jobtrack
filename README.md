@@ -33,7 +33,25 @@ eval/labels.csv       Hand-labelled skills per posting, for the accuracy check
 
 ## Running locally
 
-Coming soon.
+Prerequisites: .NET 10 SDK, Node.js LTS, Docker Desktop.
+
+```bash
+# 1. Database (PostgreSQL 17 + pgvector)
+docker compose up -d
+
+# 2. API — connection string lives in user-secrets, not appsettings
+cd src/JobTrack.Api
+dotnet user-secrets set "ConnectionStrings:Default" \
+  "Host=localhost;Port=5432;Database=jobtrack;Username=jobtrack;Password=localdev"
+cd ../..
+dotnet tool restore
+dotnet run --project src/JobTrack.Api      # http://localhost:5240
+
+# 3. Web (proxies /api to the API)
+cd web && npm install && npm start         # http://localhost:4200
+```
+
+Tests: `dotnet test` and `cd web && npx ng test`.
 
 ## Accuracy
 
